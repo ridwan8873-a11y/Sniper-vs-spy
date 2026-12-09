@@ -1,0 +1,6 @@
+{
+  "name": "SNIPER VS SPY: ROOFTOP ARENA",
+  "description": "Game multiplayer 3D 1v1 stealth & tactical sniper arena oleh RAFKA STUDIOS dengan sistem akun, pertemanan, party, matchmaking, bot AI, dan ranked competitive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
