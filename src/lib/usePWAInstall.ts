@@ -38,19 +38,30 @@ export function usePWAInstall() {
   }, []);
 
   const install = async () => {
-    if (!deferredPrompt) return false;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstalled(true);
-      setDeferredPrompt(null);
-      return true;
+    if (deferredPrompt) {
+      await deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setIsInstalled(true);
+        setDeferredPrompt(null);
+        return true;
+      }
+      return false;
+    }
+    // Fallback manual instructions for browsers that don't fire beforeinstallprompt immediately
+    if (typeof window !== 'undefined') {
+      const isIOSDevice = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+      if (isIOSDevice) {
+        alert('Untuk menginstal aplikasi di iOS: Ketuk tombol Share di Safari lalu pilih "Add to Home Screen".');
+      } else {
+        alert('Untuk menginstal aplikasi: Ketuk menu browser (titik tiga di kanan atas) lalu pilih "Install app" atau "Add to Home screen".');
+      }
     }
     return false;
   };
 
   return {
-    isInstallable: Boolean(deferredPrompt),
+    isInstallable: true,
     isInstalled,
     isIOS,
     install,
