@@ -35,14 +35,17 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
-      - name: Build Android APK Debug
+      - name: Build Android APK Debug & Release
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
-      - name: Upload APK Artifact
+      - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: sniper-vs-spy-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: sniper-vs-spy-apks
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/release/app-release-unsigned.apk
