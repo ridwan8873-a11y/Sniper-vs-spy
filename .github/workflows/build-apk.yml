@@ -25,7 +25,7 @@ jobs:
         run: npm run build
 
       - name: Setup Java JDK 17
-        uses: actions/setup-java@v4
+        uses: android-actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -35,11 +35,10 @@ jobs:
         with:
           packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
 
-      - name: Init Capacitor & Android Platform
+      - name: Add Android Platform & Copy Web Assets
         run: |
-          npx cap init "SniperVsSpy" "com.rafkastudios.snipervsspy" --web-dir dist --yes || true
           npx cap add android || true
-          npx cap copy android
+          npx cap sync android
 
       - name: Build Android APK Debug
         run: |

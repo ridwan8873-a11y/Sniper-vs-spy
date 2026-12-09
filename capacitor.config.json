@@ -1,0 +1,6 @@
+{
+  "appId": "com.rafkastudios.snipervsspy",
+  "appName": "SniperVsSpy",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
